@@ -1,3 +1,53 @@
+## AmiSSL 6.2 (3.12.2026)
+
+- Our time() function now applies the timezone offset correctly (#128).
+- Updated OpenSSL backend to full compatibility with the latest
+  OpenSSL 4.1.1 (1.12.2026) security patch release. The most severe
+  CVE fixed in this release is moderate:
+  + Fixed ECH server name verification bypass after `HelloRetryRequest`.
+    (CVE-2026-120665)
+  * Fixed heap buffer overflow when re-encoding cached ASN.1 items above
+    `INT_MAX`.
+    (CVE-2026-120667)
+  * Fixed unbounded memory growth in ECH transcript buffer from repeated
+    `ClientHello`s.
+    (CVE-2026-123780)
+  * Fixed out-of-bounds read in TLS 1.3 key-share processing with Suite B
+    flag.
+    (CVE-2026-35190)
+  * Fixed unbounded out-of-order fragment reassembly in QUIC streams.
+    (CVE-2026-84785)
+  * Fixed possible NULL dereference in non-SMTP DANE clients.
+    (CVE-2026-84786)
+  * Fixed use of uninitialized stack data in QUIC automated peer detection.
+    (CVE-2026-88822)
+  * Fixed AES-GCM-SIV AAD forgery after a zero-length incremental AAD update.
+    (CVE-2026-88823)
+  * Fixed use-after-free on retransmitted QUIC `CRYPTO` frames.
+    (CVE-2026-95691)
+  * Fixed out-of-bounds read and incorrect IV length handling in AES-GCM-SIV.
+    (CVE-2026-95692)
+  * Fixed use-after-free in `PEM_X509_INFO_read_bio_ex()` on stack append
+    failure.
+    (CVE-2026-107493)
+  * Fixed unbounded QUIC `RETIRE_CONNECTION_ID` frame sending queue.
+    (CVE-2026-107494)
+  * Fixed infinite loop in `CMS_encrypt()` with an EC group order of 1.
+    (CVE-2026-107496)
+  * Fixed AES-SIV silently ignoring Additional Authenticated Data supplied
+    after plaintext.
+    (CVE-2026-120666)
+  * Fixed relative CRL distribution point names rebuilt per CRL in X.509
+    verification.
+    (CVE-2026-121482)
+  * Fixed unbounded memory retention in QUIC server for rejected streams.
+    (CVE-2026-124709)
+  * Fixed handling of incoming DTLS 1.3 `KeyUpdate` messages with respect
+    to outstanding messages (such as `KeyUpdate`, `NewSessionTicket`,
+    or `CertificateRequest`).
+  * Fixed handling of a receiving an `ACK` of the first sent flight before
+    receiving the first flight in DTLS 1.3.
+
 ## AmiSSL 6.1 (14.11.2026)
 
 - Switched to OpenSSL 4.1 and updated backend to full compatibility with
@@ -31,15 +81,18 @@
     (CVE-2026-31790)
   + Fixed loss of key agreement group tuple structure when the
     DEFAULT keyword is used in the server-side configuration of the
-    key-agreement group list. (CVE-2026-2673)
+    key-agreement group list.
+    (CVE-2026-2673)
   + Fixed potential use-after-free in DANE client code.
     (CVE-2026-28387)
   + Fixed NULL pointer dereference when processing a delta CRL.
     (CVE-2026-28388)
   + Fixed possible NULL dereference when processing CMS
-    KeyAgreeRecipientInfo. (CVE-2026-28389)
+    KeyAgreeRecipientInfo.
+    (CVE-2026-28389)
   + Fixed possible NULL dereference when processing CMS
-    KeyTransportRecipientInfo. (CVE-2026-28390)
+    KeyTransportRecipientInfo.
+    (CVE-2026-28390)
   + Fixed heap buffer overflow in hexadecimal conversion.
     (CVE-2026-31789)
 - Updated root certificates to latest Mozilla-based bundle provided

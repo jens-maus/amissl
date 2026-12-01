@@ -152,7 +152,7 @@ endif
 # none - because we want to compile with -Wall all the time
 
 VERSION=6
-REVISION=1
+REVISION=2
 
 include openssl/VERSION.dat
 VERSIONNAME=$(MAJOR)$(MINOR)x

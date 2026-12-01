@@ -407,6 +407,7 @@ start:
             return -1;
 
         if (is_dtls13 && current_state == TLS_ST_OK && SSL_in_init(s)) {
+            BIO *rbio;
             if (!ossl_statem_get_in_handshake(sc)) {
                 /*
                  * Post-handshake work is still owed (e.g. a reciprocal
@@ -444,7 +445,7 @@ start:
              * SSL_ERROR_WANT_READ for SSL_READING on such a connection
              * without needing a BIO at all.
              */
-            BIO *rbio = SSL_get_rbio(s);
+            rbio = SSL_get_rbio(s);
 
             sc->rwstate = SSL_READING;
             if (rbio != NULL) {
