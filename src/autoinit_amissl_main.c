@@ -250,9 +250,10 @@ CONSTRUCTOR(amissl)
   if (!IAmiSSLMaster)
   #endif
   {
-    if (!(AmiSSLMasterBase = OpenLibrary("amisslmaster.library",
+	if (!AmiSSLMasterBase)
+      if (!(AmiSSLMasterBase = OpenLibrary("amisslmaster.library",
                                                  AMISSLMASTER_MIN_VERSION)))
-      fatal_error("Couldn't open amisslmaster.library v" MKSTR(AMISSLMASTER_MIN_VERSION) "\n");
+        fatal_error("Couldn't open amisslmaster.library v" MKSTR(AMISSLMASTER_MIN_VERSION) "\n");
 
     #if defined(__amigaos4__)
     if (!(IAmiSSLMaster = (struct AmiSSLMasterIFace *)GetInterface((struct Library *)AmiSSLMasterBase, "main", 1, NULL)))
@@ -262,6 +263,8 @@ CONSTRUCTOR(amissl)
 
   #if defined(__amigaos4__)
   if (!IAmiSSL)
+  #else
+  if (!AmiSSLBase)
   #endif
   {
     LONG err;
